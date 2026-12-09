@@ -31,6 +31,7 @@ Reviewed by the `ecc:security-reviewer` and `ecc:react-reviewer` agents plus han
 - The page policy allows connections to `https://*.supabase.co` and nowhere else outside the site.
 - **Verified on the live project (2026-11-13):** signed-out requests read nothing, cannot insert (refused by row-level security) and update nothing. **Not yet verified:** a full sign-in and two-device merge, and that one signed-in account cannot touch another's row (needs two real email accounts).
 - Anyone who opens the public site can request a sign-in code for their own email and store their own row in the project. Turn off new sign-ups in Supabase once your own account exists.
+- **Pausing:** Supabase pauses a free project after about a week with no activity, which stops sync until it is restored from the dashboard. `.github/workflows/keep-alive.yml` reads the empty, protected table every three days with the public key to prevent that. GitHub turns off scheduled workflows in a repository with no commits for 60 days; re-enable it from the Actions tab if that happens.
 
 ## Known limits
 
