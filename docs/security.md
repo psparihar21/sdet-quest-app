@@ -29,8 +29,8 @@ Reviewed by the `ecc:security-reviewer` and `ecc:react-reviewer` agents plus han
 - The key in the build is the public one. Row-level security limits each account to its own row, and a size check caps a row at 3 MB.
 - Progress downloaded from the cloud gets the same schema validation as an imported backup before it is merged.
 - The page policy allows connections to `https://*.supabase.co` and nowhere else outside the site.
-- **Verified on the live project (2026-11-13):** signed-out requests read nothing, cannot insert (refused by row-level security) and update nothing. **Not yet verified:** a full sign-in and two-device merge, and that one signed-in account cannot touch another's row (needs two real email accounts).
-- Anyone who opens the public site can request a sign-in code for their own email and store their own row in the project. Turn off new sign-ups in Supabase once your own account exists.
+- **Verified on the live project (2026-11-13):** signed-out requests read nothing, cannot insert (refused by row-level security) and update nothing. The owner signed in on two devices and progress synced (2026-11-14). **Not yet verified:** that one signed-in account cannot touch another's row (needs two real email accounts).
+- **New sign-ups are off** (the project reports `disable_signup: true`, checked 2026-12-09), so only existing accounts can sign in. Turn it back on in Authentication → Sign In / Providers before adding another person.
 - **Pausing:** Supabase pauses a free project after about a week with no activity, which stops sync until it is restored from the dashboard. `.github/workflows/keep-alive.yml` reads the empty, protected table every three days with the public key to prevent that. GitHub turns off scheduled workflows in a repository with no commits for 60 days; re-enable it from the Actions tab if that happens.
 
 ## Known limits
